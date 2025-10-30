@@ -84,7 +84,12 @@
         </div>
         <div class="col-md-4">
           <label class="form-label">Jenis Produk</label>
-          <input type="text" class="form-control" placeholder="Pilih Produk">
+          <select name="jenis_produk" class="form-select" required>
+            <option value="">Pilih Produk</option>
+            @for ($i = 0; $i < count($jenisProduk); $i++)
+              <option value="{{ $jenisProduk[$i] }}">{{ $jenisProduk[$i] }}</option>
+            @endfor
+          </select>
         </div>
       </div>
 

@@ -1,15 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProdukController;
 
-Route::get('/', action: function ()  {
+
+Route::get('/', function () {
     return view('Home');
 });
 
-Route::get('/produk', action: function ()  {
-    return view('produk');
-});
+Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
 
-Route::get('/tambahproduk', action: function ()  {
-    return view('tambahproduk');
-});
+Route::get('/tambahproduk', [ProdukController::class, 'tambahProduk'])->name('produk.tambah');
